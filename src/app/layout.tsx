@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Weekly Planner",
   description: "Modern corporate weekly task planner",
   icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
+    icon: "/logo.svg",
   },
 };
 
