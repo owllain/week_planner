@@ -1,0 +1,346 @@
+     1→Elabora una aplicación web estilo pizarra, con los días de la semana de Lunes a Domingo, donde me permita agregar tareas, horas asignadas, una breve descripcion al pasarle e cursor, quiero que tenga una estetica tipo juego pixel art, apoyate de este desing.md 
+     2→
+     3→## Overview
+     4→
+     5→Nintendo.com circa 2001 is the web rendered as **console hardware**. Where most sites of the era reached for either grunge texture or corporate gradients, this interface builds itself out of **brushed-periwinkle metal plates** — every region is a discrete beveled panel, edge-lit with a brighter highlight on top and a `{colors.chrome-indigo}` shadow line beneath, as if stamped from the same injection-molded plastic as a Game Boy. The whole page reads as one machine faceplate: a body of `{colors.canvas}` periwinkle chrome carrying inset modules, with the corners of the largest panels physically **chamfered** (cut at 45°) rather than rounded, reinforcing the manufactured-object feeling.
+     6→
+     7→The system runs on a tight three-voice contrast. The structural voice is the cool periwinkle-to-indigo chrome (`{colors.canvas}`, `{colors.periwinkle}`, `{colors.chrome-indigo}`). The authority voice is `{colors.carbon}` carbon-navy — the top navigation bar, the right-rail action buttons, and the footer, all near-black slabs printed with a faint **halftone dot-matrix texture** that evokes a speaker grille. The energy voice is warm and reserved for one job only: telling you where to go. `{colors.nav-gold}` lights the primary menu words, `{colors.amber}` fills the utility chips and badges, and `{colors.signal}` orange marks every "forward" cue — the round arrow buttons, the chevron chips beside each headline, the Submit button. Warmth in this system always means *action*; the cool chrome never carries it.
+     8→
+     9→Atmosphere comes from the **hero fields**, which break the periwinkle calm with full-bleed product photography over textured backdrops — a circuit-board cyan on Systems, a motion-blurred racetrack red on Games, a soft lavender wash on Home — each topped with chunky `{typography.display}` wordmarks rendered in white with a heavy outline and hard drop shadow, the visual signature of game-box cover type. A pixel-eared Mario leans in from the masthead with a "Welcome to Nintendo.com!" speech bubble, anchoring the entire machine to the brand's playful character voice.
+    10→
+    11→**Key Characteristics:**
+    12→- Every UI region is a **beveled metal plate** in `{colors.canvas}` periwinkle, edge-lit on top and shadow-lined with `{colors.chrome-indigo}` below — the page is assembled, not laid out.
+    13→- **Chamfered (cut-corner) panel geometry** on the largest modules; most chrome is sharp-edged (`{rounded.none}`), with rounding reserved for the logo pill, radio dots, and circle-arrow badges (`{rounded.full}`).
+    14→- A **carbon-navy command layer** (`{colors.carbon}`) with halftone-dot texture carries the top nav, right-rail buttons, and footer.
+    15→- Warmth is rationed as **directional signal only**: `{colors.nav-gold}` for menu words, `{colors.amber}` for utility chips/badges, `{colors.signal}` for every forward/Submit cue.
+    16→- **Photographic hero fields** cycle a page-specific accent tint (`{colors.lavender}` home → `{colors.systems-teal}` systems → `{colors.games-red}` games) under outlined `{typography.display}` box-art wordmarks.
+    17→- A dense, **modular grid** — masthead, dual nav bars, hero, then a two-thirds content column of stacked list/feature panels beside a one-third right action rail — packed with minimal whitespace.
+    18→- **Character-led**: the Mario mascot speech-bubble masthead and ESRB badge frame the chrome with brand personality and regulatory trust marks.
+    19→
+    20→## Colors
+    21→
+    22→The palette is a **cool metallic chassis with rationed warm signal**. Read it as three layers: the periwinkle chrome that everything is built from, the carbon command slabs, and the warm wayfinding accents that are the only saturated color in the steady-state interface.
+    23→
+    24→### Brand & Accent
+    25→- **Nintendo Red** (`{colors.primary}` — #e60012): The racetrack logo wordmark and the brand's anchor hue. Used sparingly as pure brand identity and doubled as the validation/alert color. Never a surface fill outside the logo plate.
+    26→- **Signal Orange** (`{colors.signal}` — #f68d1f): The "go forward" color. Fills every round arrow button, every chevron chip beside a headline, the Submit button, and the "Play It On" platform badges. If something advances you, it is orange.
+    27→- **Amber** (`{colors.amber}` — #ecab37): Utility energy. Fills the Code Bank / Game Finder / Go chips, the info-box header tabs, the sweepstakes stars, and the ESRB Privacy-Certified badge. Distinguished from Signal Orange by being more golden and reserved for *tools and marks* rather than *forward motion*.
+    28→- **Nav Gold** (`{colors.nav-gold}` — #e48600): The deeper orange-gold reserved exclusively for the primary navigation words (Games, Systems, News, Nsider, Downloads) glowing on the carbon bar.
+    29→
+    30→### Surface
+    31→- **Periwinkle Metallic** (`{colors.canvas}` — #7a8aba): The primary interface body — the brushed-metal chrome that every module is inset into.
+    32→- **Light Periwinkle** (`{colors.periwinkle}` — #8ba1d4): Raised mid panels (poll panel, system tiles) — one step brighter than canvas for elevation.
+    33→- **Pale Sky** (`{colors.sky}` / `{colors.canvas-soft}` — #9fbee7): The secondary-nav strip and light inset panel fills.
+    34→- **Pale Lavender** (`{colors.lavender}` — #acace7): The home hero field and side promo cards.
+    35→- **Pale Ice** (`{colors.ice}` — #c0d5e6): The News hero panel field.
+    36→- **Chrome Indigo** (`{colors.chrome-indigo}` — #3d4f97): The beveled border / shadow line under every plate, and the leading angled edge of nav tabs.
+    37→- **Muted Indigo** (`{colors.muted-indigo}` — #60619c): Inactive tabs and recessed chrome.
+    38→- **Platinum Gray** (`{colors.platinum}` — #dedede): The list-row and inset content surface — news headlines and archive rows sit on this cool platinum.
+    39→- **White** (`{colors.surface}` — #ffffff): Content cards, form fields, the logo pill, and list-row highlight.
+    40→
+    41→### Text
+    42→- **Carbon Navy** (`{colors.ink}` — #21242e): Primary text on light chrome, and the fill of the dark command layer (nav bar, rail buttons, footer).
+    43→- **Chrome Indigo** (`{colors.ink-soft}` — #3d4f97): Secondary text and small-caps chrome labels.
+    44→- **White** (`{colors.on-primary}` — #ffffff): Text on carbon, red, and orange chrome.
+    45→
+    46→### Semantic
+    47→- **Error / Alert** (`{colors.error}` — #e60012): Validation and destructive states reuse the brand red.
+    48→- **Systems Teal** (`{colors.systems-teal}` — #206479): Page-accent tint — the Systems hero's circuit-board cyan field.
+    49→- **Games Red** (`{colors.games-red}` — #a7282b): Page-accent tint — the Games hero's motion-blurred racetrack field.
+    50→
+    51→## Typography
+    52→
+    53→### Font Family
+    54→The era's web-safe reality is **Arial / Helvetica** throughout — there are no webfonts. The system gets its character not from typeface choice but from *treatment*: tight uppercase tracking on every chrome label, and a heavy outlined-and-shadowed display style for hero wordmarks that mimics console box-art logotype. Body copy is plain small Arial; links are the same family at bold weight in `{colors.ink-soft}`.
+    55→
+    56→The micro-labels (vertical left-rail tabs, footer fine print) render with the soft pixelation characteristic of small bitmap-rendered Arial of the period — for a faithful reproduction, pair Arial with a pixel face such as **Silkscreen** or **VT323** at the 10–11px label sizes.
+    57→
+    58→### Hierarchy
+    59→
+    60→| Token | Size | Weight | Line Height | Letter Spacing | Use |
+    61→|---|---|---|---|---|---|
+    62→| `{typography.display}` | 44px | 900 | 1 | 0 | Hero box-art wordmarks (white, heavy outline + hard drop shadow) |
+    63→| `{typography.hero-tagline}` | 15px | 700 | 1.3 | 0 | Hero supporting line ("Gorgeous graphics, great sound…") |
+    64→| `{typography.nav-link}` | 13px | 700 | 1 | 0.5px | Primary nav menu words, uppercase |
+    65→| `{typography.ui-label}` | 11px | 700 | 1.1 | 0.5px | Section header labels, panel titles, button text — uppercase |
+    66→| `{typography.link}` | 12px | 700 | 1.4 | 0 | News headline links, "Read More" |
+    67→| `{typography.body}` | 12px | 400 | 1.4 | 0 | Descriptions, poll text, info-box copy |
+    68→| `{typography.micro}` | 10px | 400 | 1.3 | 0 | Footer copyright, calendar cells, fine print |
+    69→
+    70→### Principles
+    71→- **Uppercase + tracking is the chrome voice.** Every structural label — nav words, panel headers ("Official News", "Featured Sites", "Player's Poll"), button text — is uppercase Arial Bold with a half-pixel of tracking. It reads like silkscreened legends on a controller.
+    72→- **Display type is outlined, never flat.** Hero wordmarks always carry a thick contrasting outline and a hard offset shadow so they pop off the photographic field — the box-art convention.
+    73→- **Body stays small and quiet.** At 12px, descriptive copy never competes with the chrome; the hierarchy is carried entirely by the labels and the photography.
+    74→
+    75→### Note on Font Substitutes
+    76→Arial is freely available system-wide and needs no substitute. To recreate the period bitmap rendering of micro-labels, layer a pixel font (**Silkscreen**, **VT323**, or **Press Start 2P** for the chunkiest legends) at 10–11px and disable anti-aliasing. The display wordmarks are bespoke logotypes; the closest open substitute is **Archivo Black** (italicized) or **Arial Black** with a CSS text-stroke outline and `text-shadow` offset.
+    77→
+    78→## Layout
+    79→
+    80→### Spacing System
+    81→- **Base unit**: 8px (`{spacing.sm}`) — the gutter rhythm between list rows and grid cells.
+    82→- **Tokens**: `{spacing.xxs}` 2px · `{spacing.xs}` 4px · `{spacing.sm}` 8px · `{spacing.md}` 12px · `{spacing.lg}` 16px · `{spacing.xl}` 24px · `{spacing.xxl}` 32px · `{spacing.section}` 48px
+    83→- Panels carry **12px interior padding** (`{spacing.md}`); larger content modules use **16px** (`{spacing.lg}`). Inter-module gaps run 16–24px. The layout is deliberately dense — whitespace is a structural seam between plates, not a luxury.
+    84→
+    85→### Grid & Container
+    86→- **Fixed-width canvas** ~780–830px wide (a desktop-era fixed table layout, centered). No fluid scaling — the interface is sized to a single target window like an application.
+    87→- **Masthead row**: Mario mascot + speech bubble (left) and search module (right) float above the chrome.
+    88→- **Dual nav bars**: a carbon primary bar (logo + 5 section words + Code Bank / Game Finder utility chips) stacked over a periwinkle secondary strip (Parents, Customer Service, Corporate, Global, Privacy, Store, Contact).
+    89→- **Body**: a full-width hero panel, then a **two-column split** — a ~two-thirds content column of stacked panels (Official News list, Featured Sites 2×2 grid, etc.) beside a ~one-third **right action rail** (Login / Subscribe / Newsletter / Help buttons, an info box, a side promo card).
+    90→- **Left rail**: a thin vertical strip of rotated tabs (Top Ten, Top Rentals, Player's Choice, ESRB Ratings) clipped to the chrome edge.
+    91→
+    92→### Whitespace Philosophy
+    93→Empty space is **engineered seam**, not breathing room. Modules butt against each other separated by thin `{colors.chrome-indigo}` bevel lines and a few pixels of canvas, so the eye reads grouped plates. The density is intentional: it makes the page feel like a packed control panel where everything is one click away.
+    94→
+    95→### Responsive Strategy
+    96→
+    97→#### Breakpoints
+    98→| Name | Width | Key Changes |
+    99→|---|---|---|
+   100→| Desktop (only) | ~780–830px fixed | The native, sole target — a fixed-width application-style layout |
+   101→| Narrow window | < 780px | Horizontal scroll (no reflow); the table layout does not collapse |
+   102→
+   103→This is a **pre-responsive, fixed-canvas** design. It was authored for a single desktop window size and does not reflow. A faithful *modern* re-implementation would preserve the fixed chrome metaphor on desktop and, below ~720px, stack the right action rail beneath the content column and collapse the dual nav bars into a single carbon bar with a disclosure toggle.
+   104→
+   105→#### Touch Targets
+   106→Not a consideration in the original (mouse-only era); buttons and chips are 18–28px tall. A modern port must enlarge the `{components.button-primary}`, `{components.button-icon-arrow}`, and `{components.radio-option}` hit areas to a 44×44px minimum.
+   107→
+   108→#### Collapsing Strategy
+   109→On a modern narrow viewport: dual nav bars → single carbon bar + menu disclosure; two-column body → single stacked column with the right rail moving below content; the left rotated-tab strip → a horizontal scroll chip row or removed; fixed hero → fluid full-bleed hero retaining the outlined wordmark.
+   110→
+   111→#### Image Behavior
+   112→Hero fields are **full-bleed photographic plates** clipped to the panel's beveled rectangle; featured-site and game tiles are fixed-pixel thumbnails (~95×60px) in a tight grid. No lazy loading (era predates it). Product renders sit on textured backdrops rather than transparent cutouts.
+   113→
+   114→## Elevation & Depth
+   115→
+   116→Depth in this system is **physical bevel simulation**, not soft shadow. There is no blurred drop-shadow vocabulary; instead every plate is given the illusion of being a raised piece of molded plastic.
+   117→
+   118→| Level | Treatment | Use |
+   119→|---|---|---|
+   120→| 0 — Inset | Recessed into canvas; darker `{colors.chrome-indigo}` top edge, lighter bottom edge | List rows, form fields, the canvas body itself |
+   121→| 1 — Plate | Flush panel; lighter top highlight, `{colors.chrome-indigo}` shadow line beneath | Content panels, system tiles, info box |
+   122→| 2 — Raised chip | Beveled button with bright top edge + hard bottom shadow | Utility chips, Go/Submit buttons, nav tabs |
+   123→| 3 — Command slab | `{colors.carbon}` near-black with halftone texture, sits "above" the chrome | Top nav bar, right-rail buttons, footer |
+   124→
+   125→### Decorative Depth
+   126→Depth is also carried by **texture and photography**: the halftone dot-matrix on carbon slabs reads as a recessed speaker grille; hero fields use motion-blur, circuit-board patterns, and product renders with their own cast shadows to create literal pictorial depth; chamfered corners on the outer chrome suggest a machined faceplate edge. The left-rail rotated tabs appear to tuck *behind* the main chrome, a small but effective layered cue.
+   127→
+   128→## Shapes
+   129→
+   130→### Border Radius Scale
+   131→
+   132→| Token | Value | Use |
+   133→|---|---|---|
+   134→| `{rounded.none}` | 0px | The default — nav bar, footer, most chrome plates (sharp / chamfered, not rounded) |
+   135→| `{rounded.xs}` | 2px | Utility buttons, form fields, badges |
+   136→| `{rounded.sm}` | 4px | Small panels, featured tiles, list rows |
+   137→| `{rounded.md}` | 6px | Content panels, hero panel |
+   138→| `{rounded.lg}` | 10px | Outer section panels, mascot bubble |
+   139→| `{rounded.full}` | 9999px | Logo racetrack pill, radio dots, circle-arrow badges |
+   140→
+   141→The signature is **sharpness with rationed roundness**. The chrome is hard-edged and frequently *chamfered* (corners cut at 45° rather than curved) — this is the manufactured-faceplate look. Roundness appears only where it signals a physical control: the fully-pill logo, the round radio buttons, and the round Signal-Orange arrow badges. A modern reproduction should resist the urge to soften every corner; the tension between sharp plates and the few pill elements is the whole character.
+   142→
+   143→### Photography Geometry
+   144→Hero photography fills beveled rectangles at roughly 4:1 (banner) and 16:9 proportions, full-bleed within the panel. Featured-site and game thumbnails are near-4:3 fixed tiles (~95×60px) framed by a 1–2px `{colors.chrome-indigo}` edge with `{rounded.sm}` corners. The mascot is a transparent cutout overlapping the masthead, breaking the rectangular grid for personality.
+   145→
+   146→## Components
+   147→
+   148→> No hover states are documented. Each spec below covers Default and (where extracted) Pressed/Active. Variants live as separate `components:` entries.
+   149→
+   150→### Navigation
+   151→
+   152→**`nav-bar`** — Primary top navigation
+   153→- `{colors.carbon}` slab with a faint halftone-dot texture, ~28px tall, carrying the `{components.logo-pill}` at left, the five `{colors.nav-gold}` section words in `{typography.nav-link}` uppercase, and the amber Code Bank / Game Finder utility chips at right. Sharp corners (`{rounded.none}`), `{spacing.sm}` padding.
+   154→
+   155→**`subnav-strip`** — Secondary navigation
+   156→- A `{colors.canvas-soft}` pale-sky strip directly beneath the nav bar, carrying utility links (Parents, Customer Service, Corporate, Global, Privacy, Store, Contact) in `{typography.ui-label}` `{colors.ink}`, separated by thin dividers. Sharp, `{spacing.xs}` padding.
+   157→
+   158→**`left-rail-tab`** — Rotated section tabs
+   159→- A thin vertical strip of `{colors.carbon}` tabs (Top Ten, Top Rentals, Player's Choice, ESRB Ratings) with vertically-rotated `{typography.ui-label}` text in `{colors.canvas-soft}`, clipped to the left chrome edge. Sharp corners, `{spacing.xs}` padding.
+   160→
+   161→### Brand & Masthead
+   162→
+   163→**`logo-pill`** — Nintendo racetrack logo
+   164→- The wordmark in `{colors.primary}` red set inside a white `{rounded.full}` racetrack pill, outlined. Sits at the left of the nav bar. `{spacing.xs}` padding.
+   165→
+   166→**`mascot-bubble`** — Mario welcome speech bubble
+   167→- A white `{rounded.lg}` rounded-rectangle speech bubble with a tail, carrying "Welcome to Nintendo.com!" in `{typography.micro}` `{colors.carbon}`, paired with the Mario cutout in the masthead. `{spacing.sm}` padding.
+   168→
+   169→### Buttons
+   170→
+   171→**`button-primary`** — Amber utility / Go chip
+   172→- `{colors.amber}` fill, `{colors.carbon}` text in `{typography.ui-label}`, `{rounded.xs}` corners, `{spacing.md}` padding, with a beveled top highlight. The everyday tool button (Code Bank, Game Finder, Go).
+   173→- Pressed state in **`button-primary-pressed`** — fill deepens to `{colors.nav-gold}`.
+   174→
+   175→**`button-submit`** — Forward / Submit
+   176→- `{colors.signal}` orange fill, `{colors.on-primary}` white text in `{typography.ui-label}`, `{rounded.xs}`, `{spacing.lg}` padding. The "commit" action (poll Submit, Go on archives).
+   177→
+   178→**`button-secondary`** — Right-rail action button
+   179→- `{colors.carbon}` near-black slab, `{colors.on-primary}` white text in `{typography.ui-label}`, sharp `{rounded.none}` corners, `{spacing.md}` padding, with a small leading icon. Used for Login / Subscribe / Newsletter / Help in the right rail.
+   180→
+   181→**`button-icon-arrow`** — Round forward arrow
+   182→- A 22px `{colors.signal}` orange `{rounded.full}` disc with a white chevron — the primary "go" affordance on hero panels and section links.
+   183→
+   184→**`button-arrow-chip`** — Headline chevron chip
+   185→- An 18px `{colors.signal}` orange `{rounded.xs}` chip with a white forward chevron, sitting at the right end of each `{components.news-row}` to advance to the article.
+   186→
+   187→### Inputs & Forms
+   188→
+   189→**`search-field`** — Masthead search input
+   190→- White `{colors.surface}` field, `{colors.ink}` text in `{typography.body}`, `{rounded.xs}` corners, 1px `{colors.hairline}` border, ~20px tall, paired with an "All" category dropdown and an amber Go chip.
+   191→
+   192→**`text-input`** — Generic text field
+   193→- Same chassis as `search-field`: white fill, `{colors.ink}` text, `{rounded.xs}`, `{colors.hairline}` 1px border, `{spacing.xs}` padding. Used in the Login form (Username / Password / E-mail), news-archive keyword, and date fields.
+   194→
+   195→**`select-dropdown`** — Native select ("Click to choose")
+   196→- A white `{colors.surface}` field with `{colors.ink}` text in `{typography.body}`, `{rounded.xs}` corners, and a hard 1px `{colors.carbon}` border (sharper than the inputs) closing on a beveled native dropdown-chevron button at the right edge. ~24px tall, `{spacing.xs}` padding. Used for the Register form's Month / Year pickers.
+   197→
+   198→**`field-label`** — Inline form label
+   199→- A bold `{colors.ink}` label in `{typography.link}` (Arial Bold 12px) sitting left of its input (Username, Password, E-mail, Month, Year). `{rounded.none}`, `{spacing.xxs}` padding.
+   200→
+   201→**`radio-option`** — Poll radio button
+   202→- A 12px white `{rounded.full}` radio dot with a `{colors.hairline}` ring, paired with `{typography.body}` option text. Used in the Player's Poll.
+   203→
+   204→**`form-panel`** — Form container (Login / Register)
+   205→- A `{colors.platinum}` light-gray `{rounded.md}` panel holding a form, capped by a `{components.section-label-bar}` header (≡ LOG IN / ≡ REGISTER). `{spacing.lg}` interior. The Login page pairs two side by side.
+   206→
+   207→**`dotted-divider`** — Dotted hairline rule
+   208→- A 1px dotted `{colors.muted-indigo}` separator rule used between form sub-sections (the "Note:" line, "Forgot Your Password?"). A recurring Y2K-chrome detail — dotted rather than solid.
+   209→
+   210→### Cards & Panels
+   211→
+   212→**`hero-panel`** — Photographic hero plate
+   213→- A `{rounded.md}` beveled rectangle filled with full-bleed product photography over a page-tinted field (`{colors.lavender}` / `{colors.systems-teal}` / `{colors.games-red}`), topped with an outlined `{typography.display}` wordmark and a `{components.button-icon-arrow}` call-to-action. `{spacing.lg}` interior.
+   214→
+   215→**`section-label-bar`** — Panel header
+   216→- A `{colors.canvas}` header strip with a small grid/list glyph and an uppercase `{typography.ui-label}` title ("Official News", "Featured Sites", "Player's Poll"). Sharp corners, `{spacing.sm}` padding. Caps every content module.
+   217→
+   218→**`news-row`** — Headline list row
+   219→- A `{colors.platinum}` `{rounded.sm}` row with a small category icon, a `{typography.link}` headline in `{colors.ink-soft}`, and a trailing `{components.button-arrow-chip}`. `{spacing.sm}` padding. Stacked into the Official News / Other Headlines lists.
+   220→
+   221→**`featured-tile`** — Featured-site thumbnail
+   222→- A `{colors.carbon}`-framed `{rounded.sm}` tile (~95×60px) holding a screenshot thumbnail with a `{typography.micro}` URL caption (e.g. www.pokemon.com). Tight `{spacing.xxs}` padding, arranged in a 2×2 grid.
+   223→
+   224→**`poll-panel`** — Player's Poll module
+   225→- A `{colors.periwinkle}` raised `{rounded.md}` panel posing a question, listing `{components.radio-option}` choices, and closing with a `{components.button-submit}`. `{spacing.md}` interior.
+   226→
+   227→**`info-box`** — "What Is" explainer card
+   228→- A white `{colors.surface}` `{rounded.sm}` card with an amber header tab ("What Is — Game Finder") and `{typography.body}` explanatory copy. `{spacing.md}` padding. Sits in the right rail.
+   229→
+   230→**`promo-card`** — Side product promo
+   231→- A `{colors.lavender}` `{rounded.sm}` card carrying an outlined product wordmark (e.g. Game Boy Advance) over a small product render, in the right rail. `{spacing.md}` padding.
+   232→
+   233→**`system-tile`** — Hardware grid tile (Systems page)
+   234→- A `{colors.periwinkle}` `{rounded.sm}` tile holding a console render over a circuit-board backdrop with an outlined system name (Nintendo 64, Super Nintendo, Game Boy). `{spacing.sm}` padding, arranged in a 2×3 grid.
+   235→
+   236→**`link-row-card`** — Utility link card (Systems page)
+   237→- A white `{rounded.sm}` card with an amber label tab (Technical Help, Store Locator, Online Store), a character icon, and a one-line `{typography.body}` description. `{spacing.sm}` padding.
+   238→
+   239→**`calendar-widget`** — Month calendar (News page)
+   240→- A white `{rounded.sm}` grid calendar in `{typography.micro}`, with a `{colors.carbon}` caption header (e.g. "June 01"), highlighted event dates, and a month-select dropdown. `{spacing.sm}` padding.
+   241→
+   242→### Badges & Footer
+   243→
+   244→**`esrb-badge`** — ESRB Privacy-Certified mark
+   245→- A small `{colors.amber}` `{rounded.xs}` badge reading "ESRB — Privacy Certified" in `{typography.micro}` `{colors.carbon}`, pinned in the footer.
+   246→
+   247→**`esrb-rating-square`** — Game content-rating square
+   248→- A 20px white `{rounded.xs}` square stamping the content-rating letter (E, T) in `{typography.ui-label}` `{colors.carbon}`, on each game card.
+   249→
+   250→**`footer-bar`** — Page footer
+   251→- A `{colors.carbon}` chamfered slab with the "©1997–2001 Nintendo…" copyright in `{typography.micro}` `{colors.canvas-soft}`, the ESRB badge, and a privacy link. Sharp corners, `{spacing.lg}` padding.
+   252→
+   253→### Examples (illustrative)
+   254→
+   255→> Kit-mirror demonstration surfaces. Each `ex-*` entry references brand-native primitives so downstream consumers (`/preview-design`, `/generate-kit`) re-skin the same 10 surfaces consistently.
+   256→
+   257→**`ex-pricing-tier`** — Default Pricing tier card. Re-uses feature-card chrome with brand canvas-soft surface.
+   258→- Properties: `backgroundColor`, `textColor`, `borderColor`, `rounded`, `padding`
+   259→
+   260→**`ex-pricing-tier-featured`** — Featured/highlighted tier — polarity-flipped surface (dark fill + light text in light mode, light fill + dark text in dark mode).
+   261→- Properties: `backgroundColor`, `textColor`, `rounded`, `padding`
+   262→
+   263→**`ex-product-selector`** — What's Included summary card — re-purposed for SaaS / B2B verticals (NOT a literal product gallery).
+   264→- Properties: `backgroundColor`, `rounded`, `padding`
+   265→
+   266→**`ex-cart-drawer`** — Subscription summary — re-purposed for SaaS / B2B (line items per add-on, not literal cart).
+   267→- Properties: `backgroundColor`, `rounded`, `padding`, `item-divider`
+   268→
+   269→**`ex-app-shell-row`** — Sidebar nav row inside the App Shell example. Active state uses brand primary as the indicator.
+   270→- Properties: `backgroundColor`, `activeIndicator`, `rounded`, `padding`
+   271→
+   272→**`ex-data-table-cell`** — Default data-table th + td chrome. Header uses mono-caps eyebrow typography; body uses body-sm.
+   273→- Properties: `headerBackground`, `headerTypography`, `bodyTypography`, `cellPadding`, `rowBorder`
+   274→
+   275→**`ex-auth-form-card`** — Sign-in / sign-up card. Re-uses feature-card chrome with text-input primitives inside.
+   276→- Properties: `backgroundColor`, `rounded`, `padding`
+   277→
+   278→**`ex-modal-card`** — Modal dialog surface — same chrome as feature-card with elevated shadow.
+   279→- Properties: `backgroundColor`, `rounded`, `padding`
+   280→
+   281→**`ex-empty-state-card`** — Empty-state illustration frame.
+   282→- Properties: `backgroundColor`, `rounded`, `padding`, `captionTypography`
+   283→
+   284→**`ex-toast`** — Toast notification surface — feature-card shape + medium shadow.
+   285→- Properties: `backgroundColor`, `rounded`, `padding`, `typography`
+   286→
+   287→
+   288→## Do's and Don'ts
+   289→
+   290→### Do
+   291→- Build every region as a **beveled plate**: a `{colors.canvas}` body with a brighter top edge and a `{colors.chrome-indigo}` shadow line beneath. The "assembled machine" feel depends on it.
+   292→- Reserve warm color for **wayfinding only** — `{colors.nav-gold}` for nav words, `{colors.amber}` for utility/badges, `{colors.signal}` for forward/Submit. Cool chrome never carries action color.
+   293→- Keep structural labels **uppercase Arial Bold with 0.5px tracking** (`{typography.ui-label}`) — it is the silkscreen-legend voice of the whole system.
+   294→- Render hero wordmarks as **outlined + drop-shadowed `{typography.display}`** over full-bleed photographic fields tinted per page.
+   295→- Use `{colors.carbon}` with halftone texture for the **command layer** (nav, right rail, footer) to separate "system controls" from "content."
+   296→- Let panels **butt together** with thin bevel seams; density is the intended texture.
+   297→- Default corners to **sharp/chamfered** (`{rounded.none}`); spend roundness only on the logo pill, radio dots, and circle-arrow badges.
+   298→
+   299→### Don't
+   300→- Don't soften every corner — turning the sharp chrome into a uniformly rounded card system erases the manufactured-faceplate identity.
+   301→- Don't introduce a **soft blurred drop-shadow** elevation language; depth here is hard bevels and pictorial photography, not Material elevation.
+   302→- Don't let `{colors.signal}` and `{colors.amber}` bleed into decorative use — warm color must always mean "act here."
+   303→- Don't add accent colors outside the page-tint heroes (`{colors.systems-teal}`, `{colors.games-red}`); the steady-state chrome is strictly cool periwinkle + carbon.
+   304→- Don't widen body copy or whitespace into an airy modern layout; the packed, fixed-canvas density is the brand.
+   305→- Don't flatten the dual-nav structure (gold primary words over the pale secondary strip) into one bar — the layered command hierarchy is signature.
+   306→- Don't render hero or system wordmarks as flat text; without the outline + shadow they lose the box-art reference entirely.
+   307→
+   308→
+   309→quiero que sea serverless, lo subiré a vercel y no suaré base de datos, dejame poder importar y exportar mis "tareas" conj un json 
+   310→
+   311→hazlo basandote en apps como calendar de teams y outlook, task y planner son buenos ejemplos, estilo kanvan pero más colorido y estetico atractivo, que me permita mover los items con y quiero que use esta libreria  
+   312→
+   313→Blossom Carousel is the first carousel library that builds on native browser scrolling instead of replacing it. It provides a small drag enhancement for pointer devices while maintaining the core interaction model, performance, and accessibility of a real scroll container.
+   314→
+   315→🥇 Native scrolling: Full performance and accessibility.
+   316→🚀 Dragging: Custom physics-based dragging for all pointer types.
+   317→✨ No abstraction: use all native web API's.
+   318→💡 Configure with CSS: Works with native scroll-snap, position sticky and scroll-driven animations and more.
+   319→🪶 0kb on touch devices: Blossom only loads when a fine pointer device is detected.
+   320→🧱 Framework ready: Components for React, Vue, Svelte and Web Components.
+   321→🚧 Experimental cyclical scrolling: Allows the carousel to infinitely loop.
+   322→Installation
+   323→Framework       Installation Command    Docs
+   324→Vue     npm install @blossom-carousel/vue       Vue Docs
+   325→React   npm install @blossom-carousel/react     React Docs
+   326→Svelte  npm install @blossom-carousel/svelte    Svelte Docs
+   327→Web Component   npm install @blossom-carousel/web       Web Component Docs
+   328→Core    npm install @blossom-carousel/core      Core Docs
+   329→Agent Skills
+   330→Blossom Carousel's Agent Skills help AI coding assistants give package-specific guidance.
+   331→
+   332→Install the skills Compatible agents (Cursor, Claude Code, etc.) can discover and use skills automatically.
+   333→
+   334→npx skills add https://www.blossom-carousel.com
+   335→Examples
+   336→Explore ready-to-copy carousel patterns grouped by complexity.
+   337→
+   338→See all examples
+   339→
+   340→Migration Guides
+   341→From    Migration Guide
+   342→Embla   Migration from Embla
+   343→Swiper  Migration from Swiper
+   344→Splide  Migration from Splide
+   345→Slick   Migration from Slick
+   346→Flickity        Migration from Flickity https://github.com/jespervos/blossom-carousel https://github.com/jespervos/blossom-carousel.git

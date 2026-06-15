@@ -1,0 +1,400 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Nintendo 2001 Color System */
+  --color-nintendo-canvas: #7a8aba;
+  --color-nintendo-periwinkle: #8ba1d4;
+  --color-nintendo-sky: #9fbee7;
+  --color-nintendo-lavender: #acace7;
+  --color-nintendo-ice: #c0d5e6;
+  --color-nintendo-chrome-indigo: #3d4f97;
+  --color-nintendo-muted-indigo: #60619c;
+  --color-nintendo-carbon: #21242e;
+  --color-nintendo-platinum: #dedede;
+  --color-nintendo-surface: #ffffff;
+  --color-nintendo-signal: #f68d1f;
+  --color-nintendo-amber: #ecab37;
+  --color-nintendo-nav-gold: #e48600;
+  --color-nintendo-primary-red: #e60012;
+  --color-nintendo-ink: #21242e;
+  --color-nintendo-ink-soft: #3d4f97;
+  --color-nintendo-on-primary: #ffffff;
+  --color-nintendo-hairline: #a0a0a0;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #7a8aba;
+  --foreground: #21242e;
+  --card: #8ba1d4;
+  --card-foreground: #21242e;
+  --popover: #8ba1d4;
+  --popover-foreground: #21242e;
+  --primary: #f68d1f;
+  --primary-foreground: #ffffff;
+  --secondary: #9fbee7;
+  --secondary-foreground: #21242e;
+  --muted: #9fbee7;
+  --muted-foreground: #3d4f97;
+  --accent: #ecab37;
+  --accent-foreground: #21242e;
+  --destructive: #e60012;
+  --border: #3d4f97;
+  --input: #ffffff;
+  --ring: #f68d1f;
+  --chart-1: #f68d1f;
+  --chart-2: #ecab37;
+  --chart-3: #3d4f97;
+  --chart-4: #7a8aba;
+  --chart-5: #acace7;
+  --sidebar: #21242e;
+  --sidebar-foreground: #9fbee7;
+  --sidebar-primary: #f68d1f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #3d4f97;
+  --sidebar-accent-foreground: #9fbee7;
+  --sidebar-border: #3d4f97;
+  --sidebar-ring: #f68d1f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-pixel-body), var(--font-geist-sans), monospace;
+  }
+}
+
+/* ===== Nintendo 2001 Custom Styles ===== */
+
+/* Halftone dot texture for carbon bars */
+.halftone-texture {
+  background-color: #21242e;
+  background-image: radial-gradient(circle, #3a3d4a 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Beveled metal plate effect */
+.bevel-plate {
+  background: linear-gradient(180deg, #9fbee7 0%, #8ba1d4 2px, #7a8aba 100%);
+  border-top: 2px solid #b8ccea;
+  border-bottom: 2px solid #3d4f97;
+  border-left: 2px solid #a0b5d8;
+  border-right: 2px solid #4a5da0;
+}
+
+/* Bevel inset (recessed) */
+.bevel-inset {
+  background: linear-gradient(180deg, #60619c 0%, #7a8aba 2px, #6a7bb5 100%);
+  border-top: 2px solid #3d4f97;
+  border-bottom: 2px solid #b8ccea;
+  border-left: 2px solid #4a5da0;
+  border-right: 2px solid #a0b5d8;
+}
+
+/* Chamfered corners (cut at 45°) */
+.chamfered {
+  clip-path: polygon(
+    12px 0%, calc(100% - 12px) 0%,
+    100% 12px, 100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 12px 100%,
+    0% calc(100% - 12px), 0% 12px
+  );
+}
+
+/* Signal Orange button style */
+.btn-signal {
+  background: linear-gradient(180deg, #ff9a33 0%, #f68d1f 50%, #e07810 100%);
+  border: 2px solid #c06a00;
+  border-top-color: #ffb866;
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 14px;
+  cursor: pointer;
+  image-rendering: pixelated;
+}
+
+.btn-signal:hover {
+  background: linear-gradient(180deg, #ffb04c 0%, #ff9a33 50%, #f68d1f 100%);
+}
+
+.btn-signal:active {
+  background: linear-gradient(180deg, #e07810 0%, #c06a00 50%, #a05800 100%);
+  border-top-color: #f68d1f;
+  border-bottom-color: #ffb866;
+}
+
+/* Amber utility button style */
+.btn-amber {
+  background: linear-gradient(180deg, #f5c04a 0%, #ecab37 50%, #d49520 100%);
+  border: 2px solid #b07a10;
+  border-top-color: #ffd666;
+  color: #21242e;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.btn-amber:hover {
+  background: linear-gradient(180deg, #ffd666 0%, #f5c04a 50%, #ecab37 100%);
+}
+
+.btn-amber:active {
+  background: linear-gradient(180deg, #d49520 0%, #b07a10 50%, #906408 100%);
+  border-top-color: #ecab37;
+  border-bottom-color: #ffd666;
+}
+
+/* Carbon secondary button */
+.btn-carbon {
+  background: linear-gradient(180deg, #33364a 0%, #21242e 100%);
+  border: 2px solid #4a4d5a;
+  border-top-color: #555868;
+  color: #9fbee7;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.btn-carbon:hover {
+  background: linear-gradient(180deg, #44475a 0%, #33364a 100%);
+}
+
+/* Pixel-style input */
+.pixel-input {
+  background: #ffffff;
+  border: 2px solid #3d4f97;
+  border-top-color: #2a3a70;
+  color: #21242e;
+  font-family: var(--font-pixel-body);
+  font-size: 18px;
+  padding: 6px 10px;
+  outline: none;
+}
+
+.pixel-input:focus {
+  border-color: #f68d1f;
+  box-shadow: 0 0 0 2px rgba(246, 141, 31, 0.3);
+}
+
+/* Pixel select */
+.pixel-select {
+  background: #ffffff;
+  border: 2px solid #3d4f97;
+  color: #21242e;
+  font-family: var(--font-pixel-body);
+  font-size: 18px;
+  padding: 6px 10px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233d4f97' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 28px;
+}
+
+/* Task card styles */
+.task-card {
+  background: linear-gradient(180deg, #f0f4fa 0%, #e4eaf5 100%);
+  border: 2px solid #3d4f97;
+  border-top-color: #c0d5e6;
+  border-left-color: #a0b5d8;
+  border-right-color: #4a5da0;
+  border-bottom-color: #2a3a70;
+  cursor: grab;
+  transition: transform 0.1s steps(3);
+  position: relative;
+}
+
+.task-card:hover {
+  transform: translateY(-1px);
+}
+
+.task-card:active {
+  cursor: grabbing;
+  transform: translateY(1px);
+  border-top-color: #4a5da0;
+  border-bottom-color: #c0d5e6;
+}
+
+/* Drag overlay */
+.task-card-dragging {
+  opacity: 0.9;
+  transform: rotate(2deg) scale(1.03);
+  box-shadow: 4px 4px 0px #3d4f97;
+}
+
+/* Day column drag-over state */
+.day-column-drag-over {
+  background: linear-gradient(180deg, #acace7 0%, #9fbee7 50%, #8ba1d4 100%) !important;
+  border-color: #f68d1f !important;
+  box-shadow: inset 0 0 12px rgba(246, 141, 31, 0.3);
+}
+
+/* Pixel tooltip */
+.pixel-tooltip {
+  background: #21242e;
+  border: 2px solid #3d4f97;
+  border-top-color: #4a5da0;
+  color: #9fbee7;
+  font-family: var(--font-pixel-body);
+  font-size: 16px;
+  padding: 8px 12px;
+  max-width: 220px;
+  z-index: 50;
+}
+
+/* Section label bar */
+.section-label-bar {
+  background: #7a8aba;
+  border-bottom: 2px solid #3d4f97;
+  padding: 6px 12px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  text-transform: uppercase;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Dotted divider */
+.dotted-divider {
+  border-top: 1px dotted #60619c;
+}
+
+/* Scrollbar styling */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #7a8aba;
+  border-left: 2px solid #3d4f97;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9fbee7, #60619c);
+  border: 1px solid #3d4f97;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #acace7, #7a8aba);
+}
+
+/* Pixel blink animation */
+@keyframes pixel-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.pixel-blink {
+  animation: pixel-blink 1s steps(1) infinite;
+}
+
+/* Pixel appear animation */
+@keyframes pixel-appear {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.pixel-appear {
+  animation: pixel-appear 0.2s steps(4) forwards;
+}
+
+/* Scanline overlay effect */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Priority border indicators */
+.priority-low { border-left: 4px solid #4ade80; }
+.priority-medium { border-left: 4px solid #f68d1f; }
+.priority-high { border-left: 4px solid #ecab37; }
+.priority-urgent { border-left: 4px solid #e60012; }
+
+/* Category color dots */
+.category-red { background-color: #e60012; }
+.category-orange { background-color: #f68d1f; }
+.category-amber { background-color: #ecab37; }
+.category-green { background-color: #22c55e; }
+.category-teal { background-color: #206479; }
+.category-purple { background-color: #7a8aba; }
+.category-pink { background-color: #ec4899; }
+.category-sky { background-color: #9fbee7; }
+
+/* Modal overlay */
+.modal-overlay {
+  background: rgba(33, 36, 46, 0.85);
+  backdrop-filter: blur(2px);
+}
