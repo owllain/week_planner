@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 export type Priority = 'low' | 'medium' | 'high' | 'urgent';
-export type CategoryColor = 'red' | 'orange' | 'amber' | 'green' | 'teal' | 'purple' | 'pink' | 'sky';
+export type CategoryColor = 'orange' | 'violet' | 'emerald' | 'sky' | 'amber' | 'rose' | 'slate' | 'indigo';
 
 export interface Task {
   id: string;
@@ -22,41 +22,41 @@ export type DayOfWeek = 'lunes' | 'martes' | 'miercoles' | 'jueves' | 'viernes' 
 export const DAYS: DayOfWeek[] = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
 
 export const DAY_LABELS: Record<DayOfWeek, string> = {
-  lunes: 'LUN',
-  martes: 'MAR',
-  miercoles: 'MIE',
-  jueves: 'JUE',
-  viernes: 'VIE',
-  sabado: 'SAB',
-  domingo: 'DOM',
+  lunes: 'Lun',
+  martes: 'Mar',
+  miercoles: 'Mié',
+  jueves: 'Jue',
+  viernes: 'Vie',
+  sabado: 'Sáb',
+  domingo: 'Dom',
 };
 
 export const DAY_FULL_LABELS: Record<DayOfWeek, string> = {
-  lunes: 'LUNES',
-  martes: 'MARTES',
-  miercoles: 'MIÉRCOLES',
-  jueves: 'JUEVES',
-  viernes: 'VIERNES',
-  sabado: 'SÁBADO',
-  domingo: 'DOMINGO',
+  lunes: 'Lunes',
+  martes: 'Martes',
+  miercoles: 'Miércoles',
+  jueves: 'Jueves',
+  viernes: 'Viernes',
+  sabado: 'Sábado',
+  domingo: 'Domingo',
 };
 
-export const PRIORITY_CONFIG: Record<Priority, { label: string; color: string; borderColor: string }> = {
-  low: { label: 'LOW', color: 'bg-green-400', borderColor: 'border-l-green-400' },
-  medium: { label: 'MED', color: 'bg-nintendo-signal', borderColor: 'border-l-nintendo-signal' },
-  high: { label: 'HIGH', color: 'bg-nintendo-amber', borderColor: 'border-l-nintendo-amber' },
-  urgent: { label: 'MAX', color: 'bg-nintendo-primary-red', borderColor: 'border-l-nintendo-primary-red' },
+export const PRIORITY_CONFIG: Record<Priority, { label: string; badgeClass: string; dotColor: string }> = {
+  low:    { label: 'Baja',    badgeClass: 'priority-badge-low',    dotColor: '#34d399' },
+  medium: { label: 'Media',   badgeClass: 'priority-badge-medium', dotColor: '#38bdf8' },
+  high:   { label: 'Alta',    badgeClass: 'priority-badge-high',   dotColor: '#fbbf24' },
+  urgent: { label: 'Urgente', badgeClass: 'priority-badge-urgent', dotColor: '#fb7185' },
 };
 
-export const CATEGORY_CONFIG: Record<CategoryColor, { label: string; color: string; hex: string }> = {
-  red: { label: 'RED', color: 'bg-red-600', hex: '#e60012' },
-  orange: { label: 'ORANGE', color: 'bg-nintendo-signal', hex: '#f68d1f' },
-  amber: { label: 'AMBER', color: 'bg-nintendo-amber', hex: '#ecab37' },
-  green: { label: 'GREEN', color: 'bg-green-500', hex: '#22c55e' },
-  teal: { label: 'TEAL', color: 'bg-teal-700', hex: '#206479' },
-  purple: { label: 'PURPLE', color: 'bg-nintendo-canvas', hex: '#7a8aba' },
-  pink: { label: 'PINK', color: 'bg-pink-500', hex: '#ec4899' },
-  sky: { label: 'SKY', color: 'bg-nintendo-sky', hex: '#9fbee7' },
+export const CATEGORY_CONFIG: Record<CategoryColor, { label: string; hex: string }> = {
+  orange:  { label: 'Proyecto',  hex: '#f97316' },
+  violet:  { label: 'Diseño',    hex: '#8b5cf6' },
+  emerald: { label: 'Desarrollo',hex: '#10b981' },
+  sky:     { label: 'Research',  hex: '#0ea5e9' },
+  amber:   { label: 'Marketing', hex: '#f59e0b' },
+  rose:    { label: 'Bug',       hex: '#f43f5e' },
+  slate:   { label: 'Ops',       hex: '#64748b' },
+  indigo:  { label: 'Strategy',  hex: '#6366f1' },
 };
 
 interface TaskStore {
@@ -109,7 +109,7 @@ export const useTaskStore = create<TaskStore>()(
       exportTasks: () => {
         const state = useTaskStore.getState();
         const data = {
-          version: 1,
+          version: 2,
           exportDate: new Date().toISOString(),
           tasks: state.tasks,
         };
@@ -138,12 +138,12 @@ export const useTaskStore = create<TaskStore>()(
       },
     }),
     {
-      name: 'nintendo-weekly-planner',
+      name: 'weekly-planner-v2',
     }
   )
 );
 
-// Selector helpers (pure functions, not methods)
+// Selector helpers
 export function selectTasksByDay(tasks: Task[], day: DayOfWeek): Task[] {
   return tasks.filter((t) => t.day === day);
 }
