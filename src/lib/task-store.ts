@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 export type Priority = 'low' | 'medium' | 'high' | 'urgent';
-export type CategoryColor = 'orange' | 'violet' | 'emerald' | 'sky' | 'amber' | 'rose' | 'slate' | 'indigo';
+export type CategoryColor = 'orange' | 'violet' | 'emerald' | 'sky' | 'amber' | 'rose' | 'slate' | 'indigo' | 'pink';
 
 export interface Task {
   id: string;
@@ -49,14 +49,15 @@ export const PRIORITY_CONFIG: Record<Priority, { label: string; badgeClass: stri
 };
 
 export const CATEGORY_CONFIG: Record<CategoryColor, { label: string; hex: string }> = {
-  orange:  { label: 'Proyecto',  hex: '#f97316' },
-  violet:  { label: 'Diseño',    hex: '#8b5cf6' },
-  emerald: { label: 'Desarrollo',hex: '#10b981' },
-  sky:     { label: 'Research',  hex: '#0ea5e9' },
-  amber:   { label: 'Marketing', hex: '#f59e0b' },
-  rose:    { label: 'Bug',       hex: '#f43f5e' },
-  slate:   { label: 'Ops',       hex: '#64748b' },
-  indigo:  { label: 'Strategy',  hex: '#6366f1' },
+  orange:  { label: 'Monitoreos',         hex: '#f97316' },
+  violet:  { label: 'Partitura',          hex: '#8b5cf6' },
+  emerald: { label: 'BIDS',               hex: '#10b981' },
+  sky:     { label: 'Coaching',           hex: '#0ea5e9' },
+  amber:   { label: 'Coaching Perfilado', hex: '#f59e0b' },
+  rose:    { label: 'Calibración Banco',  hex: '#f43f5e' },
+  slate:   { label: 'Calibración QA',     hex: '#64748b' },
+  indigo:  { label: 'Reunión',            hex: '#6366f1' },
+  pink:    { label: 'Otros',              hex: '#ec4899' },
 };
 
 interface TaskStore {
